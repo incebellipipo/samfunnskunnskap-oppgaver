@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Random iframe entry</title>
+    <style>
+      html, body {
+        height: 100%;
+        margin: 0;
+      }
+      .wrap {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+      iframe {
+        flex: 1;
+        width: 100%;
+        border: 0;
+      }
+      .btn {
+        position: fixed;
+        left: 12px;
+        bottom: 12px;
+        padding: 10px 14px;
+        border: 1px solid #999;
+        background: #fff;
+        cursor: pointer;
+        border-radius: 8px;
+        font: 14px/1.2 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      }
+      .btn:active { transform: translateY(1px); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <iframe id="frame" src="about:blank" referrerpolicy="no-referrer"></iframe>
+    </div>
+
+    <button class="btn" id="bringNew">bring new</button>
+
+    <script>
+      // Inline JSON data (single file)
+      const data = {
+        "list": [
+"https://samfunnskunnskap.no/nb/skole-og-utdanning/barnehage.html#del5,oppg1",
+"https://samfunnskunnskap.no/nb/skole-og-utdanning/grunnskole.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/skole-og-utdanning/samarbeid-hjemskole.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/skole-og-utdanning/videregaende-skole-og-hoyere-utdanning.html#del7,oppg1",
+"https://samfunnskunnskap.no/nb/skole-og-utdanning/opplaering-for-voksne.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/skole-og-utdanning/norskopplaering.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/arbeidsliv/fagforeninger.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/arbeidsliv/lover-og-regler-i-arbeidslivet.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/arbeidsliv/velferdsstaten.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/arbeidsliv/lonn-og-skatt.html#del5,oppg1",
+"https://samfunnskunnskap.no/nb/arbeidsliv/arbeidsmarkedet-i-norge.html#del5,oppg1",
+"https://samfunnskunnskap.no/nb/arbeidsliv/jobbsoking.html#del5,oppg1",
+"https://samfunnskunnskap.no/nb/arbeidsliv/veier-til-arbeid.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/kritisk-tenkning-og-digital-dommekraft/kritisk-tenkning-og-etisk-bevissthet.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/kritisk-tenkning-og-digital-dommekraft/sosiale-medier-og-digital-dommekraft.html#del5,oppg1",
+"https://samfunnskunnskap.no/nb/ny-i-norge/et-liv-i-norge.html#del9,oppg1",
+"https://samfunnskunnskap.no/nb/ny-i-norge/regler-for-opphold.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/ny-i-norge/introduksjonsprogrammet-og-integreringsloven.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/familieliv/ekteskap-og-familie.html#del5,oppg1",
+"https://samfunnskunnskap.no/nb/familieliv/barn-og-unges-rettigheter.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/familieliv/barneoppdragelse.html#del5,oppg1",
+"https://samfunnskunnskap.no/nb/familieliv/a-leve-i-to-kulturer.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/familieliv/barnevernet.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/fritid/dugnad.html#del5,oppg1",
+"https://samfunnskunnskap.no/nb/fritid/sosiale-arenaer.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/fritid/politisk-engasjement.html#del5,oppg1",
+"https://samfunnskunnskap.no/nb/helse/helse-og-livsstil.html#del5,oppg1",
+"https://samfunnskunnskap.no/nb/helse/helsetjenester.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/helse/tannhelse.html#del5,oppg1",
+"https://samfunnskunnskap.no/nb/helse/familieplanlegging-svangerskap-og-oppfolging-av-barn.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/helse/psykisk-helse.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/helse/identitet.html#del5,oppg1",
+"https://samfunnskunnskap.no/nb/helse/a-flytte-til-et-nytt-land.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/personlig-okonomi/personlig-okonomi.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/personlig-okonomi/bolig.html#del5,oppg1",
+"https://samfunnskunnskap.no/nb/retten-til-et-fritt-og-selvstendig-liv/vold-i-naere-relasjoner.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/retten-til-et-fritt-og-selvstendig-liv/tvangsekteskap.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/retten-til-et-fritt-og-selvstendig-liv/kjonnslemlestelse.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/retten-til-et-fritt-og-selvstendig-liv/negativ-sosial-kontroll.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/dette-er-norge/fakta-om-norge.html#del8,oppg1",
+"https://samfunnskunnskap.no/nb/dette-er-norge/merke-og-helligdager.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/dette-er-norge/religion-og-livssyn.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/dette-er-norge/likestilling-og-likeverd.html#del5,oppg1",
+"https://samfunnskunnskap.no/nb/dette-er-norge/minoritet-og-majoritet-i-norge.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/dette-er-norge/samene.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/historie/de-forste-nordmenn.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/historie/middelalder-og-unionstid.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/historie/norge-fra-1814-til-1905.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/historie/forste-og-andre-verdenskrig.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/historie/det-moderne-norge.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/menneskerettigheter-og-demokrati/menneskerettigheter.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/menneskerettigheter-og-demokrati/demokratiske-rettigheter-og-plikter.html#del4,oppg1",
+"https://samfunnskunnskap.no/nb/menneskerettigheter-og-demokrati/demokratiet-i-norge.html#del5,oppg1",
+"https://samfunnskunnskap.no/nb/menneskerettigheter-og-demokrati/valg-og-politiske-partier.html#del5,oppg1",
+"https://samfunnskunnskap.no/nb/baerekraft/natur-og-naturressurser.html#del5,oppg1",
+"https://samfunnskunnskap.no/nb/baerekraft/baerekraftig-utvikling.html#del5,oppg1",
+"https://samfunnskunnskap.no/nb/baerekraft/natur-og-miljovern.html#del4,oppg1"
+        ]
+      };
+
+      const frame = document.getElementById("frame");
+      const btn = document.getElementById("bringNew");
+
+      function pickRandomDifferent(list, current) {
+        if (!Array.isArray(list) || list.length === 0) return null;
+        if (list.length === 1) return list[0];
+
+        let next = current;
+        while (next === current) {
+          const idx = Math.floor(Math.random() * list.length);
+          next = list[idx];
+        }
+        return next;
+      }
+
+      function loadRandom() {
+        const current = frame.getAttribute("data-current-url") || "";
+        const next = pickRandomDifferent(data.list, current);
+        if (next) {
+          frame.src = next;
+          frame.setAttribute("data-current-url", next);
+        } else {
+          frame.src = "about:blank";
+          frame.setAttribute("data-current-url", "");
+        }
+      }
+
+      btn.addEventListener("click", loadRandom);
+
+      // Load one immediately on page open
+      loadRandom();
+    </script>
+  </body>
+</html>
